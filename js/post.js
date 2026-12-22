@@ -10,7 +10,7 @@ export class Post {
     this.mc = M({ t: t(), b: t(), r: t(), k: { value: 0 }, e: { value: 0 }, n: { value: 0 }, z: { value: 0 } }, `varying vec2 v;uniform sampler2D t,b,r;uniform float k,e,n,z;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
 void main(){vec3 c=texture2D(t,v).rgb;c+=texture2D(b,v).rgb*.38+texture2D(r,v).rgb*k;vec2 q=v-.5;c*=1.-dot(q,q)*.75;gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
-vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.3,.6,.1));g=mix(vec3(l),g,mix(1.06,.74,n*.6));g*=mix(vec3(.94,.99,1.05),vec3(1.05,1.,.93),smoothstep(0.,.55,l));g=mix(g,vec3(l*1.25,l*.72,l*.4),e*.6);gl_FragColor.rgb=g+(h(v+z)-.5)*.01;
+vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.3,.6,.1));g=mix(vec3(l),g,mix(1.06,.74,n*.6));g*=mix(vec3(.94,.99,1.05),vec3(1.05,1.,.93),smoothstep(0.,.55,l));g=mix(g,vec3(l*1.25,l*.72,l*.4),e*.6);gl_FragColor.rgb=g+(h(v+z)-.5)*.0035;
 #include <colorspace_fragment>
 }`, 1); }
   size(w, h) { this.main.setSize(w, h); const a = Math.max(2, w >> 2), b = Math.max(2, h >> 2); for (const t of [this.a, this.b, this.r]) t.setSize(a, b); this.w = a; this.h = b; }
